@@ -1,0 +1,17 @@
+# Screenshots (pueden ser grandes o sensibles)
+flow-analyzer/screenshots/*.png
+flow-analyzer/screenshots/*.jpg
+
+# Reportes generados
+reports/*.md
+!reports/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

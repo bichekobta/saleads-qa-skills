@@ -1,0 +1,236 @@
+{
+  "version": "1.0",
+  "updated": "2024-01-20",
+  "patterns": [
+    {
+      "id": "ERR-AUTH-001",
+      "regex": "KEYCLOAK_CONNECTION_FAILED|keycloak.*connection.*refused",
+      "servicio": "onboarding",
+      "severidad": "CRÍTICO",
+      "categoria": "autenticacion",
+      "descripcion": "No puede conectar a Keycloak",
+      "posibles_causas": [
+        "Keycloak no está corriendo",
+        "URL de Keycloak incorrecta",
+        "Network policy bloqueando conexión"
+      ],
+      "acciones_recomendadas": [
+        "Verificar estado del pod de Keycloak",
+        "Verificar variable KEYCLOAK_URL",
+        "Revisar network policies"
+      ]
+    },
+    {
+      "id": "ERR-AUTH-002",
+      "regex": "token.*expired|TOKEN_EXPIRED|jwt.*expired",
+      "servicio": "*",
+      "severidad": "MEDIO",
+      "categoria": "autenticacion",
+      "descripcion": "Token JWT expirado",
+      "posibles_causas": [
+        "Token no se refrescó a tiempo",
+        "Clock skew entre servicios"
+      ],
+      "acciones_recomendadas": [
+        "Verificar lógica de refresh token",
+        "Sincronizar relojes con NTP"
+      ]
+    },
+    {
+      "id": "ERR-PAY-001",
+      "regex": "Stripe webhook.*signature.*invalid|STRIPE_WEBHOOK_FAILED",
+      "servicio": "subscription",
+      "severidad": "CRÍTICO",
+      "categoria": "pagos",
+      "descripcion": "Webhook de Stripe no válido",
+      "posibles_causas": [
+        "STRIPE_WEBHOOK_SECRET incorrecto",
+        "Secret rotado en Stripe dashboard",
+        "Webhook duplicado"
+      ],
+      "acciones_recomendadas": [
+        "Verificar STRIPE_WEBHOOK_SECRET en config",
+        "Regenerar secret en Stripe dashboard",
+        "Verificar que solo hay un webhook activo"
+      ]
+    },
+    {
+      "id": "ERR-PAY-002",
+      "regex": "payment.*declined|card_declined|insufficient_funds",
+      "servicio": "subscription",
+      "severidad": "BAJO",
+      "categoria": "pagos",
+      "descripcion": "Pago rechazado (comportamiento esperado en algunos casos)",
+      "posibles_causas": [
+        "Tarjeta sin fondos",
+        "Tarjeta bloqueada",
+        "Límite excedido"
+      ],
+      "acciones_recomendadas": [
+        "Verificar que el mensaje de error se muestra al usuario",
+        "Si es frecuente, revisar con equipo de producto"
+      ]
+    },
+    {
+      "id": "ERR-DB-001",
+      "regex": "connection pool exhausted|too many connections|ECONNREFUSED.*5432",
+      "servicio": "*",
+      "severidad": "CRÍTICO",
+      "categoria": "database",
+      "descripcion": "Pool de conexiones de base de datos agotado",
+      "posibles_causas": [
+        "Conexiones no se están cerrando",
+        "Pool muy pequeño para la carga",
+        "Memory leak en conexiones"
+      ],
+      "acciones_recomendadas": [
+        "Aumentar tamaño del pool temporalmente",
+        "Revisar código para conexiones no cerradas",
+        "Reiniciar pods afectados"
+      ]
+    },
+    {
+      "id": "ERR-DB-002",
+      "regex": "query.*timeout|statement timeout|Query timeout after",
+      "servicio": "*",
+      "severidad": "ALTO",
+      "categoria": "database",
+      "descripcion": "Query de base de datos tomó demasiado tiempo",
+      "posibles_causas": [
+        "Query no optimizada",
+        "Falta de índices",
+        "Tabla muy grande",
+        "Lock en la tabla"
+      ],
+      "acciones_recomendadas": [
+        "Identificar y optimizar la query",
+        "Agregar índices necesarios",
+        "Revisar EXPLAIN ANALYZE"
+      ]
+    },
+    {
+      "id": "ERR-META-001",
+      "regex": "Meta API.*rate limit|facebook.*rate.*limit|API_RATE_LIMIT_HIT",
+      "servicio": "integrations",
+      "severidad": "ALTO",
+      "categoria": "integraciones",
+      "descripcion": "Límite de API de Meta/Facebook alcanzado",
+      "posibles_causas": [
+        "Demasiadas requests en poco tiempo",
+        "Cuota diaria excedida"
+      ],
+      "acciones_recomendadas": [
+        "Implementar backoff exponencial",
+        "Revisar quotas en Meta Business Manager",
+        "Cachear responses donde sea posible"
+      ]
+    },
+    {
+      "id": "ERR-META-002",
+      "regex": "Meta.*token.*expired|facebook.*access.*expired|OAuthException",
+      "servicio": "integrations",
+      "severidad": "ALTO",
+      "categoria": "integraciones",
+      "descripcion": "Token de Meta/Facebook expirado",
+      "posibles_causas": [
+        "Token de usuario expiró",
+        "Token fue revocado",
+        "Permisos cambiaron"
+      ],
+      "acciones_recomendadas": [
+        "Notificar al usuario para re-conectar",
+        "Verificar refresh token flow"
+      ]
+    },
+    {
+      "id": "ERR-TIKTOK-001",
+      "regex": "TikTok.*rate.*limit|tiktok.*429",
+      "servicio": "integrations",
+      "severidad": "ALTO",
+      "categoria": "integraciones",
+      "descripcion": "Límite de API de TikTok alcanzado",
+      "posibles_causas": [
+        "Demasiadas requests",
+        "Cuota de sandbox limitada"
+      ],
+      "acciones_recomendadas": [
+        "Implementar rate limiting del lado cliente",
+        "Verificar tipo de app (sandbox vs production)"
+      ]
+    },
+    {
+      "id": "ERR-MEM-001",
+      "regex": "Out of memory|OOMKilled|memory.*exceeded",
+      "servicio": "*",
+      "severidad": "CRÍTICO",
+      "categoria": "recursos",
+      "descripcion": "Pod quedó sin memoria y fue terminado",
+      "posibles_causas": [
+        "Memory leak en la aplicación",
+        "Límites de memoria muy bajos",
+        "Carga inusualmente alta"
+      ],
+      "acciones_recomendadas": [
+        "Aumentar límites de memoria en deployment",
+        "Investigar memory leaks",
+        "Revisar profiling de memoria"
+      ]
+    },
+    {
+      "id": "ERR-NET-001",
+      "regex": "ECONNREFUSED|connection refused|connect ETIMEDOUT",
+      "servicio": "*",
+      "severidad": "ALTO",
+      "categoria": "network",
+      "descripcion": "No puede conectar a servicio externo o interno",
+      "posibles_causas": [
+        "Servicio destino no está corriendo",
+        "DNS no resuelve",
+        "Network policy bloqueando"
+      ],
+      "acciones_recomendadas": [
+        "Verificar que servicio destino está up",
+        "Verificar DNS resolution",
+        "Revisar network policies"
+      ]
+    },
+    {
+      "id": "ERR-IMG-001",
+      "regex": "image generation failed|DALL-E.*error|OpenAI.*rate",
+      "servicio": "image-gen",
+      "severidad": "MEDIO",
+      "categoria": "ai",
+      "descripcion": "Error generando imagen con AI",
+      "posibles_causas": [
+        "Rate limit de OpenAI",
+        "Prompt inválido",
+        "API key issue"
+      ],
+      "acciones_recomendadas": [
+        "Verificar API key de OpenAI",
+        "Revisar quotas en dashboard",
+        "Implementar retry con backoff"
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "id": "WARN-PERF-001",
+      "regex": "slow query|query took more than|>1000ms",
+      "descripcion": "Query lenta detectada",
+      "accion": "Revisar y optimizar"
+    },
+    {
+      "id": "WARN-RATE-001",
+      "regex": "rate limit approaching|approaching quota",
+      "descripcion": "Cerca del límite de API",
+      "accion": "Monitorear y preparar fallback"
+    },
+    {
+      "id": "WARN-DEP-001",
+      "regex": "deprecated|will be removed",
+      "descripcion": "Usando API deprecada",
+      "accion": "Planear migración"
+    }
+  ]
+}
