@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaleADS QA Agent - Sistema Dinámico de Pruebas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181c;
+      --border: #2a2a32;
+      --text: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --accent: #22c55e;
+      --accent-dim: #16a34a;
+      --code-bg: #1c1c21;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+    header {
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline { color: var(--text-muted); font-size: 1rem; }
+    .flow-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text-muted);
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2.5rem 0 1rem;
+      color: var(--text);
+    }
+    p { margin-bottom: 1rem; color: var(--text-muted); }
+    ul { margin: 1rem 0 1rem 1.5rem; color: var(--text-muted); }
+    li { margin-bottom: 0.5rem; }
+    code {
+      background: var(--code-bg);
+      padding: 0.2em 0.4em;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+    }
+    .command {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .github-link:hover {
+      background: var(--border);
+      border-color: var(--accent);
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SaleADS QA Agent</h1>
+      <p class="tagline">Sistema dinámico de pruebas automatizadas basado en IA</p>
+    </header>
+
+    <p>Sistema de QA automatizado para SaleADS que genera planes de prueba <strong>dinámicamente</strong> basándose en screenshots del flujo de la aplicación.</p>
+
+    <h2>Flujo del sistema</h2>
+    <div class="flow-diagram">IMÁGENES → Análisis visual → Plan dinámico → Ejecución en Chrome → Logs K8s → Reporte</div>
+
+    <h2>Componentes</h2>
+    <ul>
+      <li><span class="badge">flow-analyzer</span> Analiza screenshots e identifica elementos y flujos</li>
+      <li><span class="badge">test-planner</span> Genera casos de prueba basados en lo que se ve</li>
+      <li><span class="badge">ui-tester</span> Ejecuta tests en Chrome con Claude</li>
+      <li><span class="badge">k8s-log-analyzer</span> Correlaciona errores UI con backend</li>
+      <li><span class="badge">reporter</span> Genera reportes dinámicos</li>
+    </ul>
+
+    <h2>Comandos principales</h2>
+    <div class="command">Ejecutar QA completo de SaleADS en staging</div>
+    <div class="command">Analizar las imágenes en flow-analyzer/screenshots/</div>
+    <div class="command">Generar plan de pruebas basado en las imágenes</div>
+    <div class="command">Analizar logs de Kubernetes de los últimos 30 minutos</div>
+
+    <h2>Características</h2>
+    <ul>
+      <li><strong>Dinámico</strong> — No hay casos predefinidos, todo se genera de las imágenes</li>
+      <li><strong>Sin código</strong> — No requiere escribir tests manualmente</li>
+      <li><strong>Correlación UI ↔ Backend</strong> — Vincula fallos con logs de K8s</li>
+      <li><strong>Adaptable</strong> — Cambia las imágenes y el plan cambia</li>
+    </ul>
+
+    <a href="https://github.com" class="github-link" id="github-link">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      Ver en GitHub
+    </a>
+
+    <footer>
+      SaleADS QA Agent — Agent Skills para Cursor/Claude
+    </footer>
+  </div>
+  <script>
+    if (window.location.hostname.includes('github.io')) {
+      const user = window.location.hostname.split('.')[0];
+      const repo = (window.location.pathname.match(/\/([^/]+)/) || [])[1] || 'saleads-qa-skills';
+      document.getElementById('github-link').href = 'https://github.com/' + user + '/' + repo;
+    } else {
+      document.getElementById('github-link').href = 'https://github.com';
+    }
+  </script>
+</body>
+</html>
